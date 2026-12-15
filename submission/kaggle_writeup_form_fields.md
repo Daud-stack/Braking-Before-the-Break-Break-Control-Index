@@ -57,21 +57,24 @@ Upload these 5 seamless `16:9` padded PNGs from `figures/kaggle_gallery/` (every
 
 ## 5. Project Description
 
-1. Open `submission/writeup.md` (under the `2,000`-word cap; `5` figures + `3` tables = `8` visuals/tables, under the `< 10` limit).
+1. Open `submission/writeup.md` (already populated with your live Public Kaggle Notebook link, `< 2,000` words, `5` figures + `3` tables = `8` visuals/tables).
 2. Paste its full Markdown content into the **Project Description** editor.
-3. Replace `INSERT_PUBLIC_NOTEBOOK_URL` with the actual Public Kaggle Notebook URL after clicking **Save & Run All** on Kaggle.
-4. Replace the 5 local Markdown image paths (`![...](../figures/fig1_...png)` through `fig5`) with the 5 Kaggle Media Gallery images uploaded in Step 4.
-5. Verify the bottom **Word Counter** in Kaggle reads `< 2,000 Words`.
+3. Replace the 5 local Markdown image paths (`![...](../figures/fig1_...png)` through `fig5`) with the 5 Kaggle Media Gallery images uploaded in Step 4.
+4. Verify the bottom **Word Counter** in Kaggle reads `< 2,000 Words`.
 
 ---
 
 ## 6. Attachments (Public Kaggle Notebook & Code)
 
-1. Go to Kaggle Notebooks -> **New Notebook** -> **File -> Import Notebook** and upload:
-   - `notebooks/bdb2027_wr_break_control_index.ipynb`
-2. Attach the `nfl-big-data-bowl-2027` competition dataset as Input, click **Save & Run All**, verify zero errors, and change Sharing to **Public** (MIT License compatible).
-3. In the Writeup **Attachments -> Project links** section, click **Add a link** and paste the URL of your Public Kaggle Notebook.
-4. Optionally attach `LICENSE` under **Files** (max 100 MB; do not attach competition CSVs).
+- **Public Kaggle Notebook URL** (paste directly into **Attachments -> Project links -> Add a link**):
+```text
+https://www.kaggle.com/code/daudsibanda/braking-before-the-break-quantifying-hard-stop-ro
+```
+- **GitHub Repository URL** (optional second project link):
+```text
+https://github.com/Daud-stack/Braking-Before-the-Break-Break-Control-Index
+```
+- Optionally attach `LICENSE` under **Files** (max 100 MB; do not attach competition CSVs). Make sure Notebook Sharing is set to **Public** and **Save & Run All** completed cleanly.
 
 ---
 

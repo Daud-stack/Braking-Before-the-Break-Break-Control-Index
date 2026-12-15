@@ -54,7 +54,7 @@ To run locally, extract the 9 Kaggle competition CSV files into:
 data/nfl-big-data-bowl-2027/
 ```
 
-On Kaggle, the Public Notebook (`notebooks/bdb2027_wr_break_control_index.ipynb`) automatically detects `/kaggle/input/nfl-big-data-bowl-2027` and rebuilds all derived metrics end-to-end from raw CSVs if no processed cache exists.
+On Kaggle, the [Public Companion Notebook](https://www.kaggle.com/code/daudsibanda/braking-before-the-break-quantifying-hard-stop-ro) (`notebooks/bdb2027_wr_break_control_index.ipynb`) automatically discovers `/kaggle/input` and rebuilds all derived metrics end-to-end from raw CSVs if no processed cache exists.
 
 ## Reproducing the Full Analysis
 

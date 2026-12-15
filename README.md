@@ -4,9 +4,9 @@ Submission codebase and reproducible analytics pipeline for the **NFL Big Data B
 
 ## Overview
 
-Traditional NFL Scouting Combine evaluation captures straight-line speed (40-yard dash) and suffers from widespread opt-outs in timed agility drills (69.2% of wide receivers skipped the 3-cone drill across 2023-2025). However, 100% of wide receivers (`n = 107`) wear 10 Hz optical tracking sensors during position-specific on-field route drills.
+Traditional NFL Scouting Combine evaluation captures straight-line speed (40-yard dash) and suffers from widespread opt-outs in timed agility drills (69.2% of wide receivers skipped the 3-cone drill across 2023-2025). However, 100% of wide receivers (`n = 107`) wear 10 Hz Zebra tracking sensors during position-specific on-field drills (`1,529` of `6,310` total Combine events), with `98` WRs passing Comeback QC (`110/110` reps), `102` passing Curl QC (`104/110` reps), and `97` passing both.
 
-This project defines the **Break Control Index (BCI)**, a zero-tuning composite computed from physical-completeness-filtered, within-`(drill_name, draft_year)` z-scored 10 Hz Combine route tracking (`COMEBACK_ROUTE_RIGHT` and `CURL_ROUTE_RIGHT`). Linked to 31,035 regular-season NFL route snaps (`n = 64` WRs with >= 30 separation snaps), BCI boosts Leave-One-Draft-Year-Out cross-validated `R^2` on context-adjusted separation (`sep_oe_v2`) from `0.0387` (anthropometrics + slot rate + draft capital) to `0.2919` (`r = 0.5428, p < 0.0001`).
+This project defines the **Break Control Index (BCI)**, an equal-weight composite computed from physical-completeness-filtered, within-`(drill_name, draft_year)` z-scored 10 Hz Combine route tracking (`COMEBACK_ROUTE_RIGHT` and `CURL_ROUTE_RIGHT`). Linked to 31,035 regular-season NFL route snaps (`n = 64` WRs with >= 30 separation snaps), BCI boosts Leave-One-Draft-Year-Out cross-validated `R^2` on context-adjusted separation (`sep_oe_v2`) from `0.0387` (anthropometrics + slot rate + draft capital) to `0.2919` (`r = 0.5428, p < 0.0001`; partial `r = +0.4699, p = 0.00023, df = 55`).
 
 ## Repository Structure
 

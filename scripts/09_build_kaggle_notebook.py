@@ -25,11 +25,11 @@ def build_notebook() -> None:
 
 This self-contained notebook reproduces every metric, statistical test, robustness check, and visualization presented in the competition submission:
 
-1. **Automated Physical-Completeness QC:** Filters truncated Combine route tracking repetitions (`110/110` Comeback reps and `104/110` Curl reps pass QC).
+1. **Automated Physical-Completeness QC:** Filters truncated Combine route tracking repetitions (`110/110` Comeback reps across `98` WRs and `104/110` Curl reps across `102` WRs pass QC).
 2. **Cross-Year Calibration Fix:** Removes annual Combine drill-setup drift via within-`(drill_name, draft_year)` z-scoring.
-3. **Break Control Index (BCI):** Zero-tuning composite combining pre-break deceleration control on `COMEBACK_ROUTE_RIGHT` and curvature stability on `CURL_ROUTE_RIGHT`.
-4. **NFL Regular-Season Linkage:** Context-adjusted separation over expectation (`sep_oe_v2`) across `31,035` regular-season route snaps (`n = 64` WRs with `>= 30` separation plays).
-5. **Rigorous Validation:** Leave-One-Draft-Year-Out CV (LODO-CV), 5x10 RepeatedKFold, 1,000x within-year permutations, 2,000x bootstrap CIs, route-family specificity (`GO` route negative control), and 8 sensitivity variants.
+3. **Break Control Index (BCI):** Equal-weight two-drill composite combining pre-break deceleration control on `COMEBACK_ROUTE_RIGHT` and curvature stability on `CURL_ROUTE_RIGHT` (`97` WRs complete both cleanly; `n = 64` with `>= 30` NFL separation plays).
+4. **NFL Regular-Season Linkage:** Context-adjusted separation over expectation (`sep_oe_v2`) across `31,035` regular-season route snaps (`n = 64` WRs).
+5. **Rigorous Validation:** Leave-One-Draft-Year-Out CV (LODO-CV), 5x10 RepeatedKFold, exact `df = n - k - 2` partial correlations, 1,000x within-year permutations, 2,000x bootstrap CIs, route-family specificity (`GO` route control), and 8 sensitivity variants.
 """
         )
     )
@@ -53,6 +53,7 @@ import pandas as pd
 from scipy.signal import savgol_filter
 from scipy.stats import f as f_dist
 from scipy.stats import f_oneway, norm, pearsonr
+from scipy.stats import t as t_dist
 from sklearn.linear_model import Ridge, RidgeCV
 from sklearn.metrics import r2_score
 from sklearn.model_selection import LeaveOneGroupOut, RepeatedKFold
@@ -468,9 +469,9 @@ med_ath = float(sub_bci["ngs_athleticism_score"].median())
 med_bci = float(sub_bci["bci"].median())
 sub_bci["archetype"] = [
     "Complete Separators" if (r["ngs_athleticism_score"] >= med_ath and r["bci"] >= med_bci)
-    else "Craft-First Hidden Gems" if (r["ngs_athleticism_score"] < med_ath and r["bci"] >= med_bci)
-    else "Track-Speed / Drift Risk" if (r["ngs_athleticism_score"] >= med_ath and r["bci"] < med_bci)
-    else "Contested / Physical Specialists"
+    else "Craft-First Separators" if (r["ngs_athleticism_score"] < med_ath and r["bci"] >= med_bci)
+    else "High-Ath / Rounding Risk" if (r["ngs_athleticism_score"] >= med_ath and r["bci"] < med_bci)
+    else "Contested / Physical Profiles"
     for _, r in sub_bci.iterrows()
 ]
 print(f"REG WR route plays: {len(wr_p):,} | Separation plays: {len(sep_df):,} | Modeling cohort: n={len(sub_bci)}")
@@ -500,10 +501,13 @@ print(f"REG WR route plays: {len(wr_p):,} | Separation plays: {len(sep_df):,} | 
     else:
         rx = x - C @ np.linalg.lstsq(C, x, rcond=None)[0]
         ry = y - C @ np.linalg.lstsq(C, y, rcond=None)[0]
-    r, p = pearsonr(rx, ry)
+    r = float(np.corrcoef(rx, ry)[0, 1])
+    df_t = max(1, n - k - 2)
+    t_stat = r * np.sqrt(df_t / max(1e-12, 1.0 - r * r))
+    p = float(2.0 * t_dist.sf(abs(t_stat), df_t))
     z = np.arctanh(np.clip(r, -0.999, 0.999))
     se = 1.0 / np.sqrt(max(4, n - k - 3))
-    return rx, ry, float(r), float(p), float(np.tanh(z - 1.96 * se)), float(np.tanh(z + 1.96 * se))
+    return rx, ry, r, p, float(np.tanh(z - 1.96 * se)), float(np.tanh(z + 1.96 * se))
 
 def ols_nested_ftest(X_base: np.ndarray, X_add: np.ndarray, y: np.ndarray):
     n = len(y)
@@ -721,7 +725,7 @@ fig.tight_layout()
 plt.show()
 plt.close(fig)
 
-# Figure 4: Causal Specificity & 8-Variant Robustness
+# Figure 4: Route Specificity & 8-Variant Robustness
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.4, 5.8), gridspec_kw={"wspace": 0.48})
 spec_df = pd.DataFrame(spec_rows)
 fams = spec_df["label"].unique().tolist()

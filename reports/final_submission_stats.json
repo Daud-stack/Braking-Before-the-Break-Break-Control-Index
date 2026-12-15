@@ -275,47 +275,48 @@
   },
   "permutation_tests": {
     "bci_F": 15.588834549992074,
+    "bci_F_inc_p": 0.00022582089841381803,
     "bci_F_p": 0.000999000999000999,
     "bci_lodo_r2": 0.2919,
     "bci_lodo_p": 0.000999000999000999
   },
   "bootstrap_cis": {
-    "partial_r": 0.4699361105299768,
-    "partial_p": 8.933343928926936e-05,
-    "r_lo": 0.2229493729633888,
-    "r_hi": 0.6491048564769458,
+    "partial_r": 0.4699361105299767,
+    "partial_p": 0.00022582089841381858,
+    "r_lo": 0.22294937296338904,
+    "r_hi": 0.6491048564769462,
     "slope_mean": 0.1411418695018791,
     "slope_lo": 0.06276557770086345,
     "slope_hi": 0.23282940571003832,
     "optout_n": 41,
-    "optout_r": 0.4485512758582166,
-    "optout_p": 0.0032678052796597384
+    "optout_r": 0.4485512758582165,
+    "optout_p": 0.007798254983453108
   },
   "route_specificity": [
     {
       "label": "Hard-Stop Routes (Hitch/Out/In)",
       "metric": "BCI (2-Drill)",
       "n": 60,
-      "partial_r": 0.2722799634113747,
-      "partial_p": 0.03532195015330335,
-      "ci_lo": 0.0021388423117581555,
+      "partial_r": 0.27227996341137484,
+      "partial_p": 0.04856376571989189,
+      "ci_lo": 0.0021388423117582665,
       "ci_hi": 0.5053838264534196
     },
     {
       "label": "Hard-Stop Routes (Hitch/Out/In)",
       "metric": "Comeback Anchor (1-Drill)",
       "n": 60,
-      "partial_r": 0.24178994764546488,
-      "partial_p": 0.06271318484286063,
-      "ci_lo": -0.030502062114176328,
-      "ci_hi": 0.4806738184046625
+      "partial_r": 0.24178994764546502,
+      "partial_p": 0.08111244281499837,
+      "ci_lo": -0.03050206211417619,
+      "ci_hi": 0.48067381840466256
     },
     {
       "label": "Sharp Cuts (Slant/Cross/Post/Corner)",
       "metric": "BCI (2-Drill)",
       "n": 60,
       "partial_r": 0.2865602931349059,
-      "partial_p": 0.026434257888322994,
+      "partial_p": 0.03749871000937868,
       "ci_lo": 0.01762709908863968,
       "ci_hi": 0.5168270434937101
     },
@@ -323,8 +324,8 @@
       "label": "Sharp Cuts (Slant/Cross/Post/Corner)",
       "metric": "Comeback Anchor (1-Drill)",
       "n": 60,
-      "partial_r": 0.3962497137444415,
-      "partial_p": 0.001723562754914128,
+      "partial_r": 0.39624971374444146,
+      "partial_p": 0.0033116630375223635,
       "ci_lo": 0.1410594544616107,
       "ci_hi": 0.6020637750072505
     },
@@ -332,36 +333,36 @@
       "label": "Man Coverage Snaps",
       "metric": "BCI (2-Drill)",
       "n": 59,
-      "partial_r": 0.29897405555303597,
-      "partial_p": 0.021436095964158974,
-      "ci_lo": 0.028384946446905677,
-      "ci_hi": 0.5287385446769921
+      "partial_r": 0.2989740555530357,
+      "partial_p": 0.03131583810858869,
+      "ci_lo": 0.028384946446905288,
+      "ci_hi": 0.5287385446769918
     },
     {
       "label": "Man Coverage Snaps",
       "metric": "Comeback Anchor (1-Drill)",
       "n": 59,
-      "partial_r": 0.23857632080957691,
-      "partial_p": 0.06880388034528491,
-      "ci_lo": -0.03671951957220377,
+      "partial_r": 0.23857632080957683,
+      "partial_p": 0.08851765310687412,
+      "ci_lo": -0.036719519572203825,
       "ci_hi": 0.48021521761147373
     },
     {
       "label": "Zone Coverage Snaps",
       "metric": "BCI (2-Drill)",
       "n": 64,
-      "partial_r": 0.4311099425271516,
-      "partial_p": 0.00037603396210464775,
-      "ci_lo": 0.19211951700368818,
-      "ci_hi": 0.6218288510691509
+      "partial_r": 0.43110994252715146,
+      "partial_p": 0.0008142791302381339,
+      "ci_lo": 0.19211951700368793,
+      "ci_hi": 0.6218288510691508
     },
     {
       "label": "Zone Coverage Snaps",
       "metric": "Comeback Anchor (1-Drill)",
       "n": 64,
-      "partial_r": 0.3339512069359722,
-      "partial_p": 0.006999832900701768,
-      "ci_lo": 0.08037290456845006,
+      "partial_r": 0.33395120693597224,
+      "partial_p": 0.011124538888361917,
+      "ci_lo": 0.08037290456845012,
       "ci_hi": 0.546930416912677
     },
     {
@@ -369,7 +370,7 @@
       "metric": "BCI (2-Drill)",
       "n": 61,
       "partial_r": 0.1464878108190402,
-      "partial_p": 0.2599424625810115,
+      "partial_p": 0.290517021438334,
       "ci_lo": -0.126228660829907,
       "ci_hi": 0.39861753518058657
     },
@@ -377,23 +378,23 @@
       "label": "GO Routes (Negative Control)",
       "metric": "Comeback Anchor (1-Drill)",
       "n": 61,
-      "partial_r": -0.0894150793239931,
-      "partial_p": 0.49316648198362795,
+      "partial_r": -0.08941507932399312,
+      "partial_p": 0.5202375425403256,
       "ci_lo": -0.3488285738291271,
-      "ci_hi": 0.1827250036941567
+      "ci_hi": 0.18272500369415667
     }
   ],
   "combine_to_game_translation": {
     "n": 64,
     "r": 0.2396269079630804,
-    "p": 0.056505094727108934
+    "p": 0.06755554561786875
   },
   "robustness_8_variants": [
     {
       "variant": "1. Baseline (>=30 Sep Plays)",
       "n": 64,
       "partial_r": 0.4699,
-      "partial_p": 9e-05,
+      "partial_p": 0.00023,
       "ci_lo": 0.2386,
       "ci_hi": 0.6508
     },
@@ -401,7 +402,7 @@
       "variant": "2. Drop Top-2 Cook's Outliers",
       "n": 62,
       "partial_r": 0.4847,
-      "partial_p": 7e-05,
+      "partial_p": 0.00018,
       "ci_lo": 0.2518,
       "ci_hi": 0.6645
     },
@@ -409,7 +410,7 @@
       "variant": "3. Winsorized Outcome (5%/95%)",
       "n": 64,
       "partial_r": 0.4518,
-      "partial_p": 0.00018,
+      "partial_p": 0.00042,
       "ci_lo": 0.2168,
       "ci_hi": 0.6373
     },
@@ -417,7 +418,7 @@
       "variant": "4. Rank-Normal Outcome",
       "n": 64,
       "partial_r": 0.4879,
-      "partial_p": 4e-05,
+      "partial_p": 0.00012,
       "ci_lo": 0.2604,
       "ci_hi": 0.664
     },
@@ -425,7 +426,7 @@
       "variant": "5. Snap-Weighted WLS",
       "n": 64,
       "partial_r": 0.3729,
-      "partial_p": 0.00241,
+      "partial_p": 0.00428,
       "ci_lo": 0.1244,
       "ci_hi": 0.5774
     },
@@ -433,7 +434,7 @@
       "variant": "6. EB-Shrunk Outcome (k=50)",
       "n": 64,
       "partial_r": 0.449,
-      "partial_p": 0.0002,
+      "partial_p": 0.00046,
       "ci_lo": 0.2134,
       "ci_hi": 0.6353
     },
@@ -441,7 +442,7 @@
       "variant": "7. Starter Volume (>=100 Plays)",
       "n": 55,
       "partial_r": 0.4446,
-      "partial_p": 0.00067,
+      "partial_p": 0.00155,
       "ci_lo": 0.1837,
       "ci_hi": 0.647
     },
@@ -449,7 +450,7 @@
       "variant": "8. High Volume (>=150 Plays)",
       "n": 51,
       "partial_r": 0.4218,
-      "partial_p": 0.00205,
+      "partial_p": 0.00435,
       "ci_lo": 0.1428,
       "ci_hi": 0.6387
     }
@@ -466,21 +467,21 @@
         "mean_bci": 0.357
       },
       {
-        "archetype": "Craft-First Hidden Gems",
+        "archetype": "Craft-First Separators",
         "n": 15,
         "mean_sep_oe": 0.0692,
         "mean_yprr": 0.966,
         "mean_bci": 0.484
       },
       {
-        "archetype": "Track-Speed / Drift Risk",
+        "archetype": "High-Ath / Rounding Risk",
         "n": 16,
         "mean_sep_oe": -0.0394,
         "mean_yprr": 1.249,
         "mean_bci": -0.483
       },
       {
-        "archetype": "Contested / Physical Specialists",
+        "archetype": "Contested / Physical Profiles",
         "n": 16,
         "mean_sep_oe": -0.0294,
         "mean_yprr": 1.32,
@@ -503,7 +504,7 @@
       "bci_pct": 100.0,
       "sep_oe_v2": 0.03289261746352975,
       "yprr": 2.184705882352941,
-      "archetype": "Craft-First Hidden Gems"
+      "archetype": "Craft-First Separators"
     },
     {
       "display_name": "Luke McCaffrey",
@@ -535,7 +536,7 @@
       "bci_pct": 93.75,
       "sep_oe_v2": 0.029448455068078798,
       "yprr": 1.0555555555555556,
-      "archetype": "Craft-First Hidden Gems"
+      "archetype": "Craft-First Separators"
     },
     {
       "display_name": "Derius Davis",
@@ -583,7 +584,7 @@
       "bci_pct": 89.0625,
       "sep_oe_v2": -0.0004954131606094484,
       "yprr": 1.3404255319148937,
-      "archetype": "Craft-First Hidden Gems"
+      "archetype": "Craft-First Separators"
     },
     {
       "display_name": "Elijah Higgins",
@@ -615,7 +616,7 @@
       "bci_pct": 85.9375,
       "sep_oe_v2": 0.1681533316117883,
       "yprr": 1.8797814207650274,
-      "archetype": "Craft-First Hidden Gems"
+      "archetype": "Craft-First Separators"
     },
     {
       "display_name": "Cedric Tillman",
@@ -631,7 +632,7 @@
       "bci_pct": 84.375,
       "sep_oe_v2": -0.1475128848902382,
       "yprr": 0.9214601769911505,
-      "archetype": "Craft-First Hidden Gems"
+      "archetype": "Craft-First Separators"
     },
     {
       "display_name": "Jaylin Lane",
@@ -665,7 +666,7 @@
       "bci_pct": 1.5625,
       "sep_oe_v2": -0.07879083925437858,
       "yprr": 1.0987012987012987,
-      "archetype": "Track-Speed / Drift Risk"
+      "archetype": "High-Ath / Rounding Risk"
     },
     {
       "display_name": "Ja'Lynn Polk",
@@ -681,7 +682,7 @@
       "bci_pct": 3.125,
       "sep_oe_v2": -0.20741818192916758,
       "yprr": 0.3670886075949367,
-      "archetype": "Track-Speed / Drift Risk"
+      "archetype": "High-Ath / Rounding Risk"
     },
     {
       "display_name": "Puka Nacua",
@@ -697,7 +698,7 @@
       "bci_pct": 4.6875,
       "sep_oe_v2": -0.3495269368095313,
       "yprr": 3.2564102564102564,
-      "archetype": "Contested / Physical Specialists"
+      "archetype": "Contested / Physical Profiles"
     },
     {
       "display_name": "Isaiah Williams",
@@ -713,7 +714,7 @@
       "bci_pct": 6.25,
       "sep_oe_v2": -0.1760456736852155,
       "yprr": 0.9170506912442397,
-      "archetype": "Contested / Physical Specialists"
+      "archetype": "Contested / Physical Profiles"
     },
     {
       "display_name": "Roman Wilson",
@@ -729,7 +730,7 @@
       "bci_pct": 7.8125,
       "sep_oe_v2": 0.2184367569728295,
       "yprr": 1.1140939597315436,
-      "archetype": "Track-Speed / Drift Risk"
+      "archetype": "High-Ath / Rounding Risk"
     },
     {
       "display_name": "Ryan Flournoy",
@@ -745,7 +746,7 @@
       "bci_pct": 9.375,
       "sep_oe_v2": -0.06761736801217494,
       "yprr": 1.6438746438746439,
-      "archetype": "Track-Speed / Drift Risk"
+      "archetype": "High-Ath / Rounding Risk"
     },
     {
       "display_name": "Trey Palmer",
@@ -761,7 +762,7 @@
       "bci_pct": 10.9375,
       "sep_oe_v2": 0.07925025205966996,
       "yprr": 0.9267886855241264,
-      "archetype": "Contested / Physical Specialists"
+      "archetype": "Contested / Physical Profiles"
     },
     {
       "display_name": "Rakim Jarrett",
@@ -777,7 +778,7 @@
       "bci_pct": 12.5,
       "sep_oe_v2": -0.18974462974106482,
       "yprr": 1.3142857142857143,
-      "archetype": "Track-Speed / Drift Risk"
+      "archetype": "High-Ath / Rounding Risk"
     },
     {
       "display_name": "Jack Bech",
@@ -793,7 +794,7 @@
       "bci_pct": 14.0625,
       "sep_oe_v2": -0.18660151475821718,
       "yprr": 1.2240437158469946,
-      "archetype": "Contested / Physical Specialists"
+      "archetype": "Contested / Physical Profiles"
     },
     {
       "display_name": "Quentin Johnston",
@@ -809,7 +810,7 @@
       "bci_pct": 15.625,
       "sep_oe_v2": -0.058104206741645674,
       "yprr": 1.4262917933130699,
-      "archetype": "Contested / Physical Specialists"
+      "archetype": "Contested / Physical Profiles"
     }
   ]
 }

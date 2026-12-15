@@ -4,7 +4,7 @@
 
 | Check | Status | Details |
 | :--- | :---: | :--- |
-| Writeup Word Count (< 2,000) | PASS | whitespace=1802, word_tokens=1900 |
+| Writeup Word Count (< 2,000) | PASS | whitespace=1842, word_tokens=1925 |
 | Figures + Tables Count (< 10) | PASS | figures=5, tables=3, total=8 |
 | All Embedded Figure Paths Valid | PASS | checked=5, missing=[] |
 | Zero Inline Code Walls in Writeup | PASS | backtick_fences_found=False |

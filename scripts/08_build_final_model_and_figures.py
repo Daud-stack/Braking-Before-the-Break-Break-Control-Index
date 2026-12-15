@@ -18,6 +18,7 @@ import pandas as pd
 from scipy.signal import savgol_filter
 from scipy.stats import f as f_dist
 from scipy.stats import f_oneway, norm, pearsonr
+from scipy.stats import t as t_dist
 from sklearn.linear_model import Ridge, RidgeCV
 from sklearn.metrics import r2_score
 from sklearn.model_selection import LeaveOneGroupOut, RepeatedKFold
@@ -168,12 +169,15 @@ def partial_residuals_and_r(
         by, _, _, _ = np.linalg.lstsq(C, y, rcond=None)
         rx = x - C @ bx
         ry = y - C @ by
-    r, p = pearsonr(rx, ry)
+    r = float(np.corrcoef(rx, ry)[0, 1])
+    df_t = max(1, n - k - 2)
+    t_stat = r * np.sqrt(df_t / max(1e-12, 1.0 - r * r))
+    p = float(2.0 * t_dist.sf(abs(t_stat), df_t))
     z = np.arctanh(np.clip(r, -0.999, 0.999))
     se = 1.0 / np.sqrt(max(4, n - k - 3))
     ci_lo = float(np.tanh(z - 1.96 * se))
     ci_hi = float(np.tanh(z + 1.96 * se))
-    return rx, ry, float(r), float(p), ci_lo, ci_hi
+    return rx, ry, r, p, ci_lo, ci_hi
 
 
 def ols_nested_ftest(
@@ -358,7 +362,7 @@ def make_fig1(combine_results: pd.DataFrame, combine_tracking: pd.DataFrame, df_
     ax1.grid(axis="x", alpha=0.6)
     ax1.legend(loc="lower center", bbox_to_anchor=(0.5, 1.00), ncol=2, fontsize=8.3, frameon=True, facecolor="white")
     ax1.annotate(
-        "69.2% of WRs skip the 3-cone;\n100% run 10 Hz route drills",
+        "69.2% of WRs skip the 3-cone;\n100% tracked in WR skill drills",
         xy=(30.8, 1),
         xytext=(42, 1.38),
         fontsize=9,
@@ -556,7 +560,7 @@ def make_fig3(df_clean: pd.DataFrame, lodo_rows: list[dict[str, Any]], perm_info
     ax1.text(
         0.97,
         0.65,
-        f"Permutation p = {perm_info['bci_lodo_p']:.3f} (1,000 runs)\nExact Nested F = {perm_info['bci_F']:.2f} (p = 0.0002)",
+        f"Permutation p = {perm_info['bci_lodo_p']:.3f} (1,000 runs)\nExact Nested F = {perm_info['bci_F']:.2f} (p = {perm_info['bci_F_inc_p']:.5f})",
         transform=ax1.transAxes,
         ha="right",
         va="center",
@@ -644,9 +648,9 @@ def make_fig3(df_clean: pd.DataFrame, lodo_rows: list[dict[str, Any]], perm_info
     ax2.text(
         0.03,
         0.96,
-        f"Partial r = +{boot_info['partial_r']:.3f} (p = 0.00009, n = {len(sub)})\n"
+        f"Partial r = +{boot_info['partial_r']:.3f} (p = {boot_info['partial_p']:.5f}, n = {len(sub)})\n"
         f"95% Boot CI: [{boot_info['r_lo']:.3f}, {boot_info['r_hi']:.3f}]\n"
-        f"3-Cone Opt-Outs (n=41): r = +{boot_info['optout_r']:.3f} (p = {boot_info['optout_p']:.3f})",
+        f"3-Cone Opt-Outs (n=41): r = +{boot_info['optout_r']:.3f} (p = {boot_info['optout_p']:.4f})",
         transform=ax2.transAxes,
         va="top",
         fontsize=8.3,
@@ -741,7 +745,7 @@ def make_fig4(spec_rows: list[dict[str, Any]], rob_rows: list[dict[str, Any]], c
     ax2.set_title("B. Statistical Robustness Across 8 Sensitivity Tests", fontsize=12, fontweight="bold", pad=26)
     ax2.grid(axis="x", alpha=0.55)
 
-    fig.suptitle("Causal Route Specificity & Robustness Against Outliers, Weighting, and Sample Thresholds", fontsize=14, fontweight="bold", y=1.02)
+    fig.suptitle("Route-Family Specificity & Robustness Against Outliers, Weighting, and Sample Thresholds", fontsize=14, fontweight="bold", y=1.02)
     fig.text(0.5, -0.03, FOOTER, ha="center", fontsize=8.5, color=SLATE)
     fig.tight_layout()
     fig.savefig(FIG_DIR / "fig4_causal_mechanism_and_robustness.png", dpi=300, bbox_inches="tight")
@@ -786,7 +790,7 @@ def make_fig5(df_clean: pd.DataFrame) -> dict[str, Any]:
 
     # Quadrant summaries
     q_stats = []
-    for q_name in ["Complete Separators", "Craft-First Hidden Gems", "Track-Speed / Drift Risk", "Contested / Physical Specialists"]:
+    for q_name in ["Complete Separators", "Craft-First Separators", "High-Ath / Rounding Risk", "Contested / Physical Profiles"]:
         qs = sub[sub["archetype"] == q_name]
         q_stats.append(
             {
@@ -814,7 +818,7 @@ def make_fig5(df_clean: pd.DataFrame) -> dict[str, Any]:
     ax.text(
         0.02,
         0.97,
-        f"CRAFT-FIRST HIDDEN GEMS (n={q_map['Craft-First Hidden Gems']['n']})\nMean Sep OE: {q_map['Craft-First Hidden Gems']['mean_sep_oe']:+.3f} yd | YPRR: {q_map['Craft-First Hidden Gems']['mean_yprr']:.2f}",
+        f"CRAFT-FIRST SEPARATORS (n={q_map['Craft-First Separators']['n']})\nMean Sep OE: {q_map['Craft-First Separators']['mean_sep_oe']:+.3f} yd | YPRR: {q_map['Craft-First Separators']['mean_yprr']:.2f}",
         transform=ax.transAxes,
         ha="left",
         va="top",
@@ -826,7 +830,7 @@ def make_fig5(df_clean: pd.DataFrame) -> dict[str, Any]:
     ax.text(
         0.98,
         0.03,
-        f"TRACK-SPEED / DRIFT RISK (n={q_map['Track-Speed / Drift Risk']['n']})\nMean Sep OE: {q_map['Track-Speed / Drift Risk']['mean_sep_oe']:+.3f} yd | YPRR: {q_map['Track-Speed / Drift Risk']['mean_yprr']:.2f}",
+        f"HIGH-ATH / ROUNDING RISK (n={q_map['High-Ath / Rounding Risk']['n']})\nMean Sep OE: {q_map['High-Ath / Rounding Risk']['mean_sep_oe']:+.3f} yd | YPRR: {q_map['High-Ath / Rounding Risk']['mean_yprr']:.2f}",
         transform=ax.transAxes,
         ha="right",
         va="bottom",
@@ -838,7 +842,7 @@ def make_fig5(df_clean: pd.DataFrame) -> dict[str, Any]:
     ax.text(
         0.02,
         0.03,
-        f"CONTESTED / PHYSICAL SPECIALISTS (n={q_map['Contested / Physical Specialists']['n']})\nMean Sep OE: {q_map['Contested / Physical Specialists']['mean_sep_oe']:+.3f} yd | YPRR: {q_map['Contested / Physical Specialists']['mean_yprr']:.2f}",
+        f"CONTESTED / PHYSICAL PROFILES (n={q_map['Contested / Physical Profiles']['n']})\nMean Sep OE: {q_map['Contested / Physical Profiles']['mean_sep_oe']:+.3f} yd | YPRR: {q_map['Contested / Physical Profiles']['mean_yprr']:.2f}",
         transform=ax.transAxes,
         ha="left",
         va="bottom",
@@ -1040,10 +1044,10 @@ def main() -> None:
         if hi_ath and hi_bci:
             return "Complete Separators"
         if (not hi_ath) and hi_bci:
-            return "Craft-First Hidden Gems"
+            return "Craft-First Separators"
         if hi_ath and (not hi_bci):
-            return "Track-Speed / Drift Risk"
-        return "Contested / Physical Specialists"
+            return "High-Ath / Rounding Risk"
+        return "Contested / Physical Profiles"
 
     sub_bci["archetype"] = sub_bci.apply(assign_arch, axis=1)
 
@@ -1098,7 +1102,7 @@ def main() -> None:
         r2_p = eval_cv_ladder(sub_p, "sep_oe_v2", {"M": base_ctrls + ["bci"]}, cv_type="LODO")[0]["oos_r2"]
         if r2_p >= lodo_bci_r2:
             l_ge += 1
-    perm_info = {"bci_F": ft_64["F_inc"], "bci_F_p": (f_ge + 1) / 1001, "bci_lodo_r2": lodo_bci_r2, "bci_lodo_p": (l_ge + 1) / 1001}
+    perm_info = {"bci_F": ft_64["F_inc"], "bci_F_inc_p": ft_64["p_inc"], "bci_F_p": (f_ge + 1) / 1001, "bci_lodo_r2": lodo_bci_r2, "bci_lodo_p": (l_ge + 1) / 1001}
 
     # Bootstrap 2,000x
     boot_r, boot_slope = [], []

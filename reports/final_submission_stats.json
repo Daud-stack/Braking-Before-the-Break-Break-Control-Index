@@ -1,0 +1,815 @@
+{
+  "cohort_summary": {
+    "total_combine_wrs": 107,
+    "modeling_cohort_n": 64,
+    "modeling_cohort_plus_forty_n": 59,
+    "total_reg_wr_route_plays": 35427,
+    "total_reg_wr_sep_plays": 31035
+  },
+  "fig1_blindspot_and_drift": {
+    "optout_by_pos": [
+      {
+        "pos": "DB",
+        "three_cone_pct": 20.491803278688526,
+        "skill_pct": 100.0,
+        "n": 122
+      },
+      {
+        "pos": "WR",
+        "three_cone_pct": 30.8411214953271,
+        "skill_pct": 100.0,
+        "n": 107
+      },
+      {
+        "pos": "DL",
+        "three_cone_pct": 36.440677966101696,
+        "skill_pct": 100.0,
+        "n": 118
+      },
+      {
+        "pos": "TE",
+        "three_cone_pct": 42.857142857142854,
+        "skill_pct": 100.0,
+        "n": 42
+      },
+      {
+        "pos": "OL",
+        "three_cone_pct": 50.413223140495866,
+        "skill_pct": 100.0,
+        "n": 121
+      }
+    ],
+    "raw_comeback_anova_F": 44.9,
+    "raw_comeback_anova_p": 6.92917127569153e-15,
+    "norm_bci_anova_F": 0.996,
+    "norm_bci_anova_p": 0.375,
+    "raw_comeback_means": {
+      "2023": 27.02,
+      "2024": 25.52,
+      "2025": 14.13
+    }
+  },
+  "fig2_ghost_trail_pair": {
+    "Luke McCaffrey": {
+      "v_entry": 8.04,
+      "v_min": 2.4,
+      "bp_max": 20.35,
+      "forty": 4.46,
+      "ngs_ath": 78,
+      "bci": 1.0,
+      "sep_oe_v2": 0.279
+    },
+    "Ja'Lynn Polk": {
+      "v_entry": 8.13,
+      "v_min": 3.5,
+      "bp_max": 33.08,
+      "forty": 4.52,
+      "ngs_ath": 79,
+      "bci": -1.16,
+      "sep_oe_v2": -0.207
+    }
+  },
+  "lodo_ladder_n64": [
+    {
+      "cv_type": "LODO",
+      "n": 64,
+      "target": "sep_oe_v2",
+      "model": "1. Anthro + Slot + Draft Year",
+      "oos_r2": 0.06,
+      "oos_pearson_r": 0.2478,
+      "oos_pearson_p": 0.04832
+    },
+    {
+      "cv_type": "LODO",
+      "n": 64,
+      "target": "sep_oe_v2",
+      "model": "2. + NGS Athleticism Score",
+      "oos_r2": 0.0239,
+      "oos_pearson_r": 0.1781,
+      "oos_pearson_p": 0.1591
+    },
+    {
+      "cv_type": "LODO",
+      "n": 64,
+      "target": "sep_oe_v2",
+      "model": "3. + Draft Capital (Overall Pick)",
+      "oos_r2": 0.0387,
+      "oos_pearson_r": 0.21,
+      "oos_pearson_p": 0.0958
+    },
+    {
+      "cv_type": "LODO",
+      "n": 64,
+      "target": "sep_oe_v2",
+      "model": "4. + Comeback Anchor (1-Drill)",
+      "oos_r2": 0.1044,
+      "oos_pearson_r": 0.3306,
+      "oos_pearson_p": 0.00762
+    },
+    {
+      "cv_type": "LODO",
+      "n": 64,
+      "target": "sep_oe_v2",
+      "model": "5. + Break Control Index (2-Drill BCI)",
+      "oos_r2": 0.2919,
+      "oos_pearson_r": 0.5428,
+      "oos_pearson_p": 0.0
+    }
+  ],
+  "rkf_ladder_n64": [
+    {
+      "cv_type": "RKF",
+      "n": 64,
+      "target": "sep_oe_v2",
+      "model": "1. Anthro + Slot + Draft Year",
+      "oos_r2": 0.0123,
+      "oos_pearson_r": 0.1746,
+      "oos_pearson_p": 1e-05
+    },
+    {
+      "cv_type": "RKF",
+      "n": 64,
+      "target": "sep_oe_v2",
+      "model": "2. + NGS Athleticism Score",
+      "oos_r2": -0.0034,
+      "oos_pearson_r": 0.1462,
+      "oos_pearson_p": 0.00021
+    },
+    {
+      "cv_type": "RKF",
+      "n": 64,
+      "target": "sep_oe_v2",
+      "model": "3. + Draft Capital (Overall Pick)",
+      "oos_r2": 0.0101,
+      "oos_pearson_r": 0.1716,
+      "oos_pearson_p": 1e-05
+    },
+    {
+      "cv_type": "RKF",
+      "n": 64,
+      "target": "sep_oe_v2",
+      "model": "4. + Comeback Anchor (1-Drill)",
+      "oos_r2": 0.0668,
+      "oos_pearson_r": 0.2951,
+      "oos_pearson_p": 0.0
+    },
+    {
+      "cv_type": "RKF",
+      "n": 64,
+      "target": "sep_oe_v2",
+      "model": "5. + Break Control Index (2-Drill BCI)",
+      "oos_r2": 0.1711,
+      "oos_pearson_r": 0.4236,
+      "oos_pearson_p": 0.0
+    }
+  ],
+  "lodo_ladder_n64_eb": [
+    {
+      "cv_type": "LODO",
+      "n": 64,
+      "target": "sep_oe_v2_eb",
+      "model": "1. Anthro + Slot + Draft Year",
+      "oos_r2": 0.0893,
+      "oos_pearson_r": 0.3017,
+      "oos_pearson_p": 0.0154
+    },
+    {
+      "cv_type": "LODO",
+      "n": 64,
+      "target": "sep_oe_v2_eb",
+      "model": "2. + NGS Athleticism Score",
+      "oos_r2": 0.0496,
+      "oos_pearson_r": 0.2349,
+      "oos_pearson_p": 0.0617
+    },
+    {
+      "cv_type": "LODO",
+      "n": 64,
+      "target": "sep_oe_v2_eb",
+      "model": "3. + Draft Capital (Overall Pick)",
+      "oos_r2": 0.0702,
+      "oos_pearson_r": 0.2716,
+      "oos_pearson_p": 0.02995
+    },
+    {
+      "cv_type": "LODO",
+      "n": 64,
+      "target": "sep_oe_v2_eb",
+      "model": "4. + Comeback Anchor (1-Drill)",
+      "oos_r2": 0.1901,
+      "oos_pearson_r": 0.4409,
+      "oos_pearson_p": 0.00027
+    },
+    {
+      "cv_type": "LODO",
+      "n": 64,
+      "target": "sep_oe_v2_eb",
+      "model": "5. + Break Control Index (2-Drill BCI)",
+      "oos_r2": 0.3037,
+      "oos_pearson_r": 0.5542,
+      "oos_pearson_p": 0.0
+    }
+  ],
+  "lodo_ladder_n59_with_forty": [
+    {
+      "cv_type": "LODO",
+      "n": 59,
+      "target": "sep_oe_v2",
+      "model": "1. Anthro + Slot + Draft Year",
+      "oos_r2": -0.037,
+      "oos_pearson_r": 0.047,
+      "oos_pearson_p": 0.72375
+    },
+    {
+      "cv_type": "LODO",
+      "n": 59,
+      "target": "sep_oe_v2",
+      "model": "2. + 40-Yd Dash & NGS Athleticism",
+      "oos_r2": -0.0429,
+      "oos_pearson_r": -0.0059,
+      "oos_pearson_p": 0.96481
+    },
+    {
+      "cv_type": "LODO",
+      "n": 59,
+      "target": "sep_oe_v2",
+      "model": "3. + Draft Capital (Overall Pick)",
+      "oos_r2": -0.0039,
+      "oos_pearson_r": 0.0878,
+      "oos_pearson_p": 0.50844
+    },
+    {
+      "cv_type": "LODO",
+      "n": 59,
+      "target": "sep_oe_v2",
+      "model": "4. + Comeback Anchor (1-Drill)",
+      "oos_r2": 0.0506,
+      "oos_pearson_r": 0.2382,
+      "oos_pearson_p": 0.06924
+    },
+    {
+      "cv_type": "LODO",
+      "n": 59,
+      "target": "sep_oe_v2",
+      "model": "5. + Break Control Index (2-Drill BCI)",
+      "oos_r2": 0.2262,
+      "oos_pearson_r": 0.4775,
+      "oos_pearson_p": 0.00013
+    }
+  ],
+  "nested_ftest_n64": {
+    "r2_red": 0.24602550104306575,
+    "r2_full": 0.41253319017099366,
+    "delta_r2": 0.1665076891279279,
+    "F_inc": 15.588834549992074,
+    "p_inc": 0.00022582089841381803,
+    "slope_last": 0.1393377036345406
+  },
+  "nested_ftest_n59_with_forty": {
+    "r2_red": 0.23242436903378305,
+    "r2_full": 0.40025360224200257,
+    "delta_r2": 0.16782923320821952,
+    "F_inc": 13.432015972266193,
+    "p_inc": 0.0006173687437054619,
+    "slope_last": 0.1429807444885776
+  },
+  "permutation_tests": {
+    "bci_F": 15.588834549992074,
+    "bci_F_p": 0.000999000999000999,
+    "bci_lodo_r2": 0.2919,
+    "bci_lodo_p": 0.000999000999000999
+  },
+  "bootstrap_cis": {
+    "partial_r": 0.4699361105299768,
+    "partial_p": 8.933343928926936e-05,
+    "r_lo": 0.2229493729633888,
+    "r_hi": 0.6491048564769458,
+    "slope_mean": 0.1411418695018791,
+    "slope_lo": 0.06276557770086345,
+    "slope_hi": 0.23282940571003832,
+    "optout_n": 41,
+    "optout_r": 0.4485512758582166,
+    "optout_p": 0.0032678052796597384
+  },
+  "route_specificity": [
+    {
+      "label": "Hard-Stop Routes (Hitch/Out/In)",
+      "metric": "BCI (2-Drill)",
+      "n": 60,
+      "partial_r": 0.2722799634113747,
+      "partial_p": 0.03532195015330335,
+      "ci_lo": 0.0021388423117581555,
+      "ci_hi": 0.5053838264534196
+    },
+    {
+      "label": "Hard-Stop Routes (Hitch/Out/In)",
+      "metric": "Comeback Anchor (1-Drill)",
+      "n": 60,
+      "partial_r": 0.24178994764546488,
+      "partial_p": 0.06271318484286063,
+      "ci_lo": -0.030502062114176328,
+      "ci_hi": 0.4806738184046625
+    },
+    {
+      "label": "Sharp Cuts (Slant/Cross/Post/Corner)",
+      "metric": "BCI (2-Drill)",
+      "n": 60,
+      "partial_r": 0.2865602931349059,
+      "partial_p": 0.026434257888322994,
+      "ci_lo": 0.01762709908863968,
+      "ci_hi": 0.5168270434937101
+    },
+    {
+      "label": "Sharp Cuts (Slant/Cross/Post/Corner)",
+      "metric": "Comeback Anchor (1-Drill)",
+      "n": 60,
+      "partial_r": 0.3962497137444415,
+      "partial_p": 0.001723562754914128,
+      "ci_lo": 0.1410594544616107,
+      "ci_hi": 0.6020637750072505
+    },
+    {
+      "label": "Man Coverage Snaps",
+      "metric": "BCI (2-Drill)",
+      "n": 59,
+      "partial_r": 0.29897405555303597,
+      "partial_p": 0.021436095964158974,
+      "ci_lo": 0.028384946446905677,
+      "ci_hi": 0.5287385446769921
+    },
+    {
+      "label": "Man Coverage Snaps",
+      "metric": "Comeback Anchor (1-Drill)",
+      "n": 59,
+      "partial_r": 0.23857632080957691,
+      "partial_p": 0.06880388034528491,
+      "ci_lo": -0.03671951957220377,
+      "ci_hi": 0.48021521761147373
+    },
+    {
+      "label": "Zone Coverage Snaps",
+      "metric": "BCI (2-Drill)",
+      "n": 64,
+      "partial_r": 0.4311099425271516,
+      "partial_p": 0.00037603396210464775,
+      "ci_lo": 0.19211951700368818,
+      "ci_hi": 0.6218288510691509
+    },
+    {
+      "label": "Zone Coverage Snaps",
+      "metric": "Comeback Anchor (1-Drill)",
+      "n": 64,
+      "partial_r": 0.3339512069359722,
+      "partial_p": 0.006999832900701768,
+      "ci_lo": 0.08037290456845006,
+      "ci_hi": 0.546930416912677
+    },
+    {
+      "label": "GO Routes (Negative Control)",
+      "metric": "BCI (2-Drill)",
+      "n": 61,
+      "partial_r": 0.1464878108190402,
+      "partial_p": 0.2599424625810115,
+      "ci_lo": -0.126228660829907,
+      "ci_hi": 0.39861753518058657
+    },
+    {
+      "label": "GO Routes (Negative Control)",
+      "metric": "Comeback Anchor (1-Drill)",
+      "n": 61,
+      "partial_r": -0.0894150793239931,
+      "partial_p": 0.49316648198362795,
+      "ci_lo": -0.3488285738291271,
+      "ci_hi": 0.1827250036941567
+    }
+  ],
+  "combine_to_game_translation": {
+    "n": 64,
+    "r": 0.2396269079630804,
+    "p": 0.056505094727108934
+  },
+  "robustness_8_variants": [
+    {
+      "variant": "1. Baseline (>=30 Sep Plays)",
+      "n": 64,
+      "partial_r": 0.4699,
+      "partial_p": 9e-05,
+      "ci_lo": 0.2386,
+      "ci_hi": 0.6508
+    },
+    {
+      "variant": "2. Drop Top-2 Cook's Outliers",
+      "n": 62,
+      "partial_r": 0.4847,
+      "partial_p": 7e-05,
+      "ci_lo": 0.2518,
+      "ci_hi": 0.6645
+    },
+    {
+      "variant": "3. Winsorized Outcome (5%/95%)",
+      "n": 64,
+      "partial_r": 0.4518,
+      "partial_p": 0.00018,
+      "ci_lo": 0.2168,
+      "ci_hi": 0.6373
+    },
+    {
+      "variant": "4. Rank-Normal Outcome",
+      "n": 64,
+      "partial_r": 0.4879,
+      "partial_p": 4e-05,
+      "ci_lo": 0.2604,
+      "ci_hi": 0.664
+    },
+    {
+      "variant": "5. Snap-Weighted WLS",
+      "n": 64,
+      "partial_r": 0.3729,
+      "partial_p": 0.00241,
+      "ci_lo": 0.1244,
+      "ci_hi": 0.5774
+    },
+    {
+      "variant": "6. EB-Shrunk Outcome (k=50)",
+      "n": 64,
+      "partial_r": 0.449,
+      "partial_p": 0.0002,
+      "ci_lo": 0.2134,
+      "ci_hi": 0.6353
+    },
+    {
+      "variant": "7. Starter Volume (>=100 Plays)",
+      "n": 55,
+      "partial_r": 0.4446,
+      "partial_p": 0.00067,
+      "ci_lo": 0.1837,
+      "ci_hi": 0.647
+    },
+    {
+      "variant": "8. High Volume (>=150 Plays)",
+      "n": 51,
+      "partial_r": 0.4218,
+      "partial_p": 0.00205,
+      "ci_lo": 0.1428,
+      "ci_hi": 0.6387
+    }
+  ],
+  "fig5_quadrant_summary": {
+    "median_ngs_ath": 77.0,
+    "median_bci": -0.0784,
+    "quadrant_stats": [
+      {
+        "archetype": "Complete Separators",
+        "n": 17,
+        "mean_sep_oe": 0.1248,
+        "mean_yprr": 1.423,
+        "mean_bci": 0.357
+      },
+      {
+        "archetype": "Craft-First Hidden Gems",
+        "n": 15,
+        "mean_sep_oe": 0.0692,
+        "mean_yprr": 0.966,
+        "mean_bci": 0.484
+      },
+      {
+        "archetype": "Track-Speed / Drift Risk",
+        "n": 16,
+        "mean_sep_oe": -0.0394,
+        "mean_yprr": 1.249,
+        "mean_bci": -0.483
+      },
+      {
+        "archetype": "Contested / Physical Specialists",
+        "n": 16,
+        "mean_sep_oe": -0.0294,
+        "mean_yprr": 1.32,
+        "mean_bci": -0.433
+      }
+    ]
+  },
+  "top10_ge100_wrs": [
+    {
+      "display_name": "Jayden Reed",
+      "draft_year": 2023,
+      "draft_overall_pick": 50.0,
+      "forty": 4.45,
+      "three_cone": null,
+      "ngs_athleticism_score": 69,
+      "n_sep_plays": 773,
+      "comeback_bci": -0.23701160786245826,
+      "curl_radius_z": 4.88741653864187,
+      "bci": 2.325202465389706,
+      "bci_pct": 100.0,
+      "sep_oe_v2": 0.03289261746352975,
+      "yprr": 2.184705882352941,
+      "archetype": "Craft-First Hidden Gems"
+    },
+    {
+      "display_name": "Luke McCaffrey",
+      "draft_year": 2024,
+      "draft_overall_pick": 100.0,
+      "forty": 4.46,
+      "three_cone": 6.7,
+      "ngs_athleticism_score": 78,
+      "n_sep_plays": 262,
+      "comeback_bci": 1.000965756012367,
+      "curl_radius_z": 0.9932092160983795,
+      "bci": 0.9970874860553733,
+      "bci_pct": 95.3125,
+      "sep_oe_v2": 0.27944654499521904,
+      "yprr": 1.1486068111455108,
+      "archetype": "Complete Separators"
+    },
+    {
+      "display_name": "Jake Bobo",
+      "draft_year": 2023,
+      "draft_overall_pick": null,
+      "forty": null,
+      "three_cone": null,
+      "ngs_athleticism_score": 51,
+      "n_sep_plays": 279,
+      "comeback_bci": 2.148550378059974,
+      "curl_radius_z": -0.3626056418589917,
+      "bci": 0.8929723681004913,
+      "bci_pct": 93.75,
+      "sep_oe_v2": 0.029448455068078798,
+      "yprr": 1.0555555555555556,
+      "archetype": "Craft-First Hidden Gems"
+    },
+    {
+      "display_name": "Derius Davis",
+      "draft_year": 2023,
+      "draft_overall_pick": 125.0,
+      "forty": 4.36,
+      "three_cone": null,
+      "ngs_athleticism_score": 78,
+      "n_sep_plays": 163,
+      "comeback_bci": 0.966779633143354,
+      "curl_radius_z": 0.7578916200576664,
+      "bci": 0.8623356266005102,
+      "bci_pct": 92.1875,
+      "sep_oe_v2": 0.8330156379835714,
+      "yprr": 0.9894736842105263,
+      "archetype": "Complete Separators"
+    },
+    {
+      "display_name": "Ladd McConkey",
+      "draft_year": 2024,
+      "draft_overall_pick": 34.0,
+      "forty": 4.39,
+      "three_cone": null,
+      "ngs_athleticism_score": 82,
+      "n_sep_plays": 855,
+      "comeback_bci": 1.1999066571962334,
+      "curl_radius_z": 0.30070118575615773,
+      "bci": 0.7503039214761955,
+      "bci_pct": 90.625,
+      "sep_oe_v2": -0.04377530983665228,
+      "yprr": 1.9285714285714286,
+      "archetype": "Complete Separators"
+    },
+    {
+      "display_name": "Pat Bryant",
+      "draft_year": 2025,
+      "draft_overall_pick": 74.0,
+      "forty": 4.61,
+      "three_cone": null,
+      "ngs_athleticism_score": 65,
+      "n_sep_plays": 258,
+      "comeback_bci": 0.996299790047603,
+      "curl_radius_z": 0.4266444820180084,
+      "bci": 0.7114721360328058,
+      "bci_pct": 89.0625,
+      "sep_oe_v2": -0.0004954131606094484,
+      "yprr": 1.3404255319148937,
+      "archetype": "Craft-First Hidden Gems"
+    },
+    {
+      "display_name": "Elijah Higgins",
+      "draft_year": 2023,
+      "draft_overall_pick": 197.0,
+      "forty": 4.54,
+      "three_cone": 7.01,
+      "ngs_athleticism_score": 77,
+      "n_sep_plays": 469,
+      "comeback_bci": 1.0983787545442167,
+      "curl_radius_z": 0.3234625832569132,
+      "bci": 0.7109206689005649,
+      "bci_pct": 87.5,
+      "sep_oe_v2": 0.10352292550431227,
+      "yprr": 1.1821561338289963,
+      "archetype": "Complete Separators"
+    },
+    {
+      "display_name": "Tank Dell",
+      "draft_year": 2023,
+      "draft_overall_pick": 69.0,
+      "forty": 4.49,
+      "three_cone": null,
+      "ngs_athleticism_score": 64,
+      "n_sep_plays": 637,
+      "comeback_bci": 0.258451263898226,
+      "curl_radius_z": 1.145468564080873,
+      "bci": 0.7019599139895495,
+      "bci_pct": 85.9375,
+      "sep_oe_v2": 0.1681533316117883,
+      "yprr": 1.8797814207650274,
+      "archetype": "Craft-First Hidden Gems"
+    },
+    {
+      "display_name": "Cedric Tillman",
+      "draft_year": 2023,
+      "draft_overall_pick": 74.0,
+      "forty": 4.54,
+      "three_cone": null,
+      "ngs_athleticism_score": 72,
+      "n_sep_plays": 798,
+      "comeback_bci": 1.7107603705789447,
+      "curl_radius_z": -0.35938326500266643,
+      "bci": 0.6756885527881391,
+      "bci_pct": 84.375,
+      "sep_oe_v2": -0.1475128848902382,
+      "yprr": 0.9214601769911505,
+      "archetype": "Craft-First Hidden Gems"
+    },
+    {
+      "display_name": "Jaylin Lane",
+      "draft_year": 2025,
+      "draft_overall_pick": 128.0,
+      "forty": 4.34,
+      "three_cone": 6.75,
+      "ngs_athleticism_score": 95,
+      "n_sep_plays": 156,
+      "comeback_bci": 0.7107656190104461,
+      "curl_radius_z": 0.24918156420539908,
+      "bci": 0.4799735916079226,
+      "bci_pct": 81.25,
+      "sep_oe_v2": 0.20086140382078743,
+      "yprr": 1.2096774193548387,
+      "archetype": "Complete Separators"
+    }
+  ],
+  "bot10_ge100_wrs": [
+    {
+      "display_name": "Chimere Dike",
+      "draft_year": 2025,
+      "draft_overall_pick": 103.0,
+      "forty": 4.34,
+      "three_cone": 6.82,
+      "ngs_athleticism_score": 90,
+      "n_sep_plays": 339,
+      "comeback_bci": -1.7315713891823004,
+      "curl_radius_z": -0.793254095158875,
+      "bci": -1.2624127421705877,
+      "bci_pct": 1.5625,
+      "sep_oe_v2": -0.07879083925437858,
+      "yprr": 1.0987012987012987,
+      "archetype": "Track-Speed / Drift Risk"
+    },
+    {
+      "display_name": "Ja'Lynn Polk",
+      "draft_year": 2024,
+      "draft_overall_pick": 37.0,
+      "forty": 4.52,
+      "three_cone": null,
+      "ngs_athleticism_score": 79,
+      "n_sep_plays": 195,
+      "comeback_bci": -1.462756427969403,
+      "curl_radius_z": -0.8500823239465968,
+      "bci": -1.156419375958,
+      "bci_pct": 3.125,
+      "sep_oe_v2": -0.20741818192916758,
+      "yprr": 0.3670886075949367,
+      "archetype": "Track-Speed / Drift Risk"
+    },
+    {
+      "display_name": "Puka Nacua",
+      "draft_year": 2023,
+      "draft_overall_pick": 177.0,
+      "forty": null,
+      "three_cone": null,
+      "ngs_athleticism_score": 56,
+      "n_sep_plays": 1200,
+      "comeback_bci": -1.6468525638486544,
+      "curl_radius_z": -0.23901938412139337,
+      "bci": -0.9429359739850239,
+      "bci_pct": 4.6875,
+      "sep_oe_v2": -0.3495269368095313,
+      "yprr": 3.2564102564102564,
+      "archetype": "Contested / Physical Specialists"
+    },
+    {
+      "display_name": "Isaiah Williams",
+      "draft_year": 2024,
+      "draft_overall_pick": null,
+      "forty": 4.63,
+      "three_cone": 6.75,
+      "ngs_athleticism_score": 61,
+      "n_sep_plays": 180,
+      "comeback_bci": -1.633172663570813,
+      "curl_radius_z": 0.23495205203749292,
+      "bci": -0.6991103057666601,
+      "bci_pct": 6.25,
+      "sep_oe_v2": -0.1760456736852155,
+      "yprr": 0.9170506912442397,
+      "archetype": "Contested / Physical Specialists"
+    },
+    {
+      "display_name": "Roman Wilson",
+      "draft_year": 2024,
+      "draft_overall_pick": 84.0,
+      "forty": 4.39,
+      "three_cone": null,
+      "ngs_athleticism_score": 78,
+      "n_sep_plays": 138,
+      "comeback_bci": -2.4099199862605567,
+      "curl_radius_z": 1.0267689151170019,
+      "bci": -0.6915755355717774,
+      "bci_pct": 7.8125,
+      "sep_oe_v2": 0.2184367569728295,
+      "yprr": 1.1140939597315436,
+      "archetype": "Track-Speed / Drift Risk"
+    },
+    {
+      "display_name": "Ryan Flournoy",
+      "draft_year": 2024,
+      "draft_overall_pick": 216.0,
+      "forty": 4.44,
+      "three_cone": null,
+      "ngs_athleticism_score": 84,
+      "n_sep_plays": 323,
+      "comeback_bci": -0.9670498351837067,
+      "curl_radius_z": -0.4006332097970439,
+      "bci": -0.6838415224903753,
+      "bci_pct": 9.375,
+      "sep_oe_v2": -0.06761736801217494,
+      "yprr": 1.6438746438746439,
+      "archetype": "Track-Speed / Drift Risk"
+    },
+    {
+      "display_name": "Trey Palmer",
+      "draft_year": 2023,
+      "draft_overall_pick": 191.0,
+      "forty": 4.33,
+      "three_cone": null,
+      "ngs_athleticism_score": 76,
+      "n_sep_plays": 534,
+      "comeback_bci": -0.6585483041358144,
+      "curl_radius_z": -0.6114538090416121,
+      "bci": -0.6350010565887132,
+      "bci_pct": 10.9375,
+      "sep_oe_v2": 0.07925025205966996,
+      "yprr": 0.9267886855241264,
+      "archetype": "Contested / Physical Specialists"
+    },
+    {
+      "display_name": "Rakim Jarrett",
+      "draft_year": 2023,
+      "draft_overall_pick": null,
+      "forty": 4.44,
+      "three_cone": null,
+      "ngs_athleticism_score": 77,
+      "n_sep_plays": 120,
+      "comeback_bci": -0.8708894971858194,
+      "curl_radius_z": -0.28558830422484965,
+      "bci": -0.5782389007053346,
+      "bci_pct": 12.5,
+      "sep_oe_v2": -0.18974462974106482,
+      "yprr": 1.3142857142857143,
+      "archetype": "Track-Speed / Drift Risk"
+    },
+    {
+      "display_name": "Jack Bech",
+      "draft_year": 2025,
+      "draft_overall_pick": 58.0,
+      "forty": null,
+      "three_cone": 6.84,
+      "ngs_athleticism_score": 75,
+      "n_sep_plays": 155,
+      "comeback_bci": -0.1666984277799224,
+      "curl_radius_z": -0.9806875958674006,
+      "bci": -0.5736930118236615,
+      "bci_pct": 14.0625,
+      "sep_oe_v2": -0.18660151475821718,
+      "yprr": 1.2240437158469946,
+      "archetype": "Contested / Physical Specialists"
+    },
+    {
+      "display_name": "Quentin Johnston",
+      "draft_year": 2023,
+      "draft_overall_pick": 21.0,
+      "forty": null,
+      "three_cone": null,
+      "ngs_athleticism_score": 73,
+      "n_sep_plays": 1122,
+      "comeback_bci": -0.8268483695803729,
+      "curl_radius_z": -0.2968755064712685,
+      "bci": -0.5618619380258207,
+      "bci_pct": 15.625,
+      "sep_oe_v2": -0.058104206741645674,
+      "yprr": 1.4262917933130699,
+      "archetype": "Contested / Physical Specialists"
+    }
+  ]
+}

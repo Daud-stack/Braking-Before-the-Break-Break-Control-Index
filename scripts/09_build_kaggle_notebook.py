@@ -60,21 +60,33 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 # Auto-detect Kaggle vs local workspace paths
-KAGGLE_DATA = Path("/kaggle/input/nfl-big-data-bowl-2027")
-LOCAL_ROOT = Path(r"c:\\Users\\daud\\Desktop\\NFL Big Data Bowl 2027")
-if KAGGLE_DATA.exists():
-    DATA_DIR = KAGGLE_DATA
-    PROC_DIR = Path("/kaggle/working/processed")
-    FIG_DIR = Path("/kaggle/working/figures")
-elif (Path.cwd().parent / "data" / "nfl-big-data-bowl-2027").exists():
-    ROOT = Path.cwd().parent
-    DATA_DIR = ROOT / "data" / "nfl-big-data-bowl-2027"
-    PROC_DIR = ROOT / "data" / "processed"
-    FIG_DIR = ROOT / "figures"
-else:
-    DATA_DIR = LOCAL_ROOT / "data" / "nfl-big-data-bowl-2027"
-    PROC_DIR = LOCAL_ROOT / "data" / "processed"
-    FIG_DIR = LOCAL_ROOT / "figures"
+def resolve_paths() -> tuple[Path, Path, Path]:
+    kaggle_input = Path("/kaggle/input")
+    if kaggle_input.exists():
+        preferred = Path("/kaggle/input/nfl-big-data-bowl-2027")
+        if (preferred / "players.csv").exists():
+            return preferred, Path("/kaggle/working/processed"), Path("/kaggle/working/figures")
+        matches = list(kaggle_input.rglob("players.csv"))
+        if matches:
+            return matches[0].parent, Path("/kaggle/working/processed"), Path("/kaggle/working/figures")
+        top_entries = sorted(str(p.name) for p in kaggle_input.iterdir())
+        raise FileNotFoundError(
+            "Dataset files not found under /kaggle/input. Attach the 'NFL Big Data Bowl 2027' competition data "
+            f"via '+ Add Input' in the Kaggle Notebook sidebar. Found under /kaggle/input: {top_entries}"
+        )
+
+    for candidate_root in [
+        Path.cwd().parent,
+        Path.cwd(),
+        Path(r"c:\\Users\\daud\\Desktop\\NFL Big Data Bowl 2027"),
+    ]:
+        data_candidate = candidate_root / "data" / "nfl-big-data-bowl-2027"
+        if (data_candidate / "players.csv").exists():
+            return data_candidate, candidate_root / "data" / "processed", candidate_root / "figures"
+
+    raise FileNotFoundError("Could not locate 'players.csv' in Kaggle /kaggle/input or local data/nfl-big-data-bowl-2027.")
+
+DATA_DIR, PROC_DIR, FIG_DIR = resolve_paths()
 
 FIG_DIR.mkdir(parents=True, exist_ok=True)
 print("DATA_DIR:", DATA_DIR)
@@ -334,7 +346,7 @@ def extract_game_routes_from_csvs(wr_plays_df: pd.DataFrame) -> pd.DataFrame:
         )
         if gt.empty:
             continue
-        gt["ts_sec"] = pd.to_datetime(gt["time"], errors="coerce").astype("int64") / 1e9
+        gt["ts_sec"] = pd.to_datetime(gt["time"], errors="coerce").astype("datetime64[ns]").astype("int64") / 1e9
         gt = gt.sort_values(["game_id", "play_id", "nfl_id", "ts_sec"]).reset_index(drop=True)
         g_arr, p_arr, n_arr = gt["game_id"].to_numpy(int), gt["play_id"].to_numpy(int), gt["nfl_id"].to_numpy(int)
         same_prev = (g_arr[1:] == g_arr[:-1]) & (p_arr[1:] == p_arr[:-1]) & (n_arr[1:] == n_arr[:-1])
